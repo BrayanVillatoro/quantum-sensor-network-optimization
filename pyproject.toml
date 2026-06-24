@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-grid-optimization"
+version = "0.0.1"
+description = "Benchmarking classical and Qiskit-based quantum optimization for power grid unit commitment and dispatch."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Brayan Villatoro" }]
+keywords = ["quantum", "qiskit", "optimization", "power-grid", "unit-commitment", "qubo", "qaoa"]
+
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "networkx>=3.2",
+    # Classical MILP/LP baselines
+    "pulp>=2.8",
+    # Quantum formulation and solvers
+    "qiskit>=1.0",
+    "qiskit-optimization>=0.6",
+    "qiskit-algorithms>=0.3",
+    "qiskit-aer>=0.14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "jupyter>=1.0",
+    "matplotlib>=3.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    # PuLP 3.x emits DeprecationWarnings advertising its own 4.0 API changes.
+    # We keep the 2.8-compatible API on purpose; these are not our warnings.
+    "ignore:Constructing LpVariable.*:DeprecationWarning",
+    "ignore:PULP_CBC_CMD is deprecated.*:DeprecationWarning",
+    # scipy sparse-format advisories raised deep inside qiskit-optimization's
+    # QUBO-to-Ising conversion. Not actionable from our code.
+    "ignore::scipy.sparse.SparseEfficiencyWarning",
+    # Qiskit 2.1 deprecates NLocal/BlueprintCircuit used internally by QAOA's
+    # ansatz. Not our code; will resolve when qiskit-algorithms updates.
+    "ignore:The class ``qiskit.*n_local.*:DeprecationWarning",
+    "ignore:The class ``qiskit.circuit.library.blueprintcircuit.*:DeprecationWarning",
+]

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Qiskit / IBM Quantum credentials
+.qiskit/
+qiskitrc
+*.qasm.cache
+
+# Benchmark / experiment outputs
+results/
+*.csv
+*.npz
+*.pkl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
